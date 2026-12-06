@@ -18,6 +18,10 @@ result-*
 ## Personal Vaults
 Vaults/
 
+## Taskwarrior & Timewarrior data (project-scoped; configs live in etc/)
+.taskwarrior/
+.timewarrior/
+
 ## Agent Tools
 .serena/
 .omo/

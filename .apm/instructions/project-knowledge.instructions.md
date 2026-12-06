@@ -31,6 +31,7 @@ Personal Knowledge Management System (PKMS) using Obsidian-style markdown follow
 - `Vaults/` is gitignored — personal notes never committed
 - `.obsidian/` plugin configs and theme files are tracked; plugin binaries (main.js, manifest.json, styles.css) are also tracked for reproducibility
 - Nix flake manages tooling only — not vault content
+- Org files live in `Vaults/Main/org` (roam notes in `roam/`), shared by Neovim and Doom Emacs; `org-agenda` and `org-graph` in the devshell view them
 - Use `nix develop` to enter devshell with all tools available
 
 ## COMMANDS

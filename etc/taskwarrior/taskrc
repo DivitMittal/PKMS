@@ -1,0 +1,13 @@
+# Tracked Taskwarrior config for the PKMS devshell.
+# The devshell points TASKRC at a generated .taskwarrior/taskrc that includes
+# this file, so `task config` writes land there instead of in git.
+# Data lives in .taskwarrior/data (TASKDATA); both are gitignored.
+
+confirmation=no
+dependency.confirmation=no
+recurrence.confirmation=no
+color=on
+
+# taskwarrior-tui: skip spawning `task <id> info` on every selection change,
+# which is what makes navigation sluggish.
+uda.taskwarrior-tui.task-report.show-info=false
