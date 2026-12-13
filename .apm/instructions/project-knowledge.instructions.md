@@ -20,6 +20,7 @@ Personal Knowledge Management System (PKMS) using Obsidian-style markdown follow
 │   ├── actions/                 # CI workflow generation
 │   ├── plugins/                 # Plugin-related Nix configs
 │   └── zk/                     # zk note-taking tool config
+├── home/                        # home-manager modules (homeManagerModules.tty / .gui)
 ├── etc/                         # Supplementary config
 ├── Vaults/                      # Personal Obsidian vaults (gitignored)
 ├── .obsidian/                   # Obsidian app config (tracked selectively)

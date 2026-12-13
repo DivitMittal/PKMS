@@ -27,6 +27,15 @@ ______________________________________________________________________
 
 ______________________________________________________________________
 
+## Home modules
+
+The flake exports two home-manager modules, which [infra-nixCfg](https://github.com/DivitMittal/infra-nixCfg) imports:
+
+- `homeManagerModules.tty` (`home/tty/`): [zk](https://github.com/zk-org/zk) with the templates in `etc/zk/templates`, and Taskwarrior, which is switched off.
+- `homeManagerModules.gui` (`home/gui/`): [Obsidian](https://obsidian.md/).
+
+Host-specific choices stay in infra-nixCfg, such as the Obsidian package on macOS and the zk author.
+
 ## Org-mode
 
 Org files live in `Vaults/Main/org`, shared by Neovim ([Vim-Cfg](https://github.com/DivitMittal/Vim-Cfg)) and Doom Emacs ([emacs-Cfg](https://github.com/DivitMittal/emacs-Cfg)). Roam notes go in its `roam/` subdirectory.
