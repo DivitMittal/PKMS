@@ -21,7 +21,8 @@ Personal Knowledge Management System (PKMS) using Obsidian-style markdown follow
 │   ├── plugins/                 # Plugin-related Nix configs
 │   └── zk/                     # zk note-taking tool config
 ├── home/                        # home-manager modules (homeManagerModules.tty / .gui)
-├── etc/                         # Supplementary config
+├── pkgs/                        # Packages nixpkgs lacks on some systems (tock on x86_64-darwin)
+├── etc/                         # Supplementary config (zk templates, Timewarrior, Aven bridge)
 ├── Vaults/                      # Personal Obsidian vaults (gitignored)
 ├── .obsidian/                   # Obsidian app config (tracked selectively)
 └── .github/workflows/           # Generated CI workflows
