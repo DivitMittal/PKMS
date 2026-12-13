@@ -41,6 +41,19 @@ in {
             name = "TIMEWARRIORDB";
             eval = "$PRJ_ROOT/.timewarrior";
           }
+          ## tock reads and writes the same Timewarrior data as timew here
+          {
+            name = "TOCK_BACKEND";
+            value = "timewarrior";
+          }
+          {
+            name = "TOCK_TIMEWARRIOR_DATA_PATH";
+            eval = "$TIMEWARRIORDB/data";
+          }
+          {
+            name = "TOCK_CHECK_UPDATES";
+            value = "false";
+          }
         ];
       devshell = rec {
         name = "PKMS";
@@ -80,6 +93,7 @@ in {
               ## Time tracking (exploratory; org-mode stays primary)
               timewarrior
               ;
+            tock = import ../pkgs/tock pkgs;
             ## AI context
             apm = customLib.mkUvxBin pkgs "apm" "--from apm-cli apm";
             ## Org-mode views; nvim & emacs come from the user profile so they use the deployed configs
