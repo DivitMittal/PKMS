@@ -4,7 +4,7 @@
   outputs = inputs: let
     inherit (inputs.flake-parts.lib) mkFlake;
     isX86Darwin = system: system == "x86_64-darwin";
-    specialArgs.customLib = import (inputs.OS-nixCfg + "/lib/custom.nix") {inherit (inputs.nixpkgs) lib;};
+    specialArgs.customLib = import (inputs.infra-nixCfg + "/lib/custom.nix") {inherit (inputs.nixpkgs) lib;};
   in
     mkFlake {inherit inputs specialArgs;} ({inputs, ...}: {
       systems = import inputs.systems;
@@ -43,8 +43,8 @@
         git-hooks.follows = "git-hooks";
       };
     };
-    OS-nixCfg = {
-      url = "github:DivitMittal/OS-nixCfg";
+    infra-nixCfg = {
+      url = "github:DivitMittal/infra-nixCfg";
       flake = false;
     };
   };
