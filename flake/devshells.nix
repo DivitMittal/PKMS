@@ -41,6 +41,7 @@ in {
           git-hooks.text = ''
             ${config.pre-commit.installationScript}
           '';
+          apm-init.text = customLib.mkApmInit pkgs (customLib.mkApmBin pkgs);
           ## The generated taskrc is only written once so `task config`/`task news` edits persist;
           ## the hooks symlink is refreshed every entry since its store path changes on rebuild
           taskwarrior.text = ''
@@ -72,7 +73,7 @@ in {
             timewarrior
             ;
           ## AI context
-          apm = customLib.mkUvxBin pkgs "apm" "--from apm-cli apm";
+          apm = customLib.mkApmBin pkgs;
           ## Org-mode views; nvim & emacs come from the user profile so they use the deployed configs
           org-agenda = pkgs.writeShellScriptBin "org-agenda" ''
             exec nvim "+Org agenda a"
