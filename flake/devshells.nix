@@ -63,6 +63,7 @@ in {
             git-hooks.text = ''
               ${config.pre-commit.installationScript}
             '';
+            apm-init.text = customLib.mkApmInit pkgs (customLib.mkApmBin pkgs);
             timewarrior.text = ''
               mkdir -p "$TIMEWARRIORDB/data"
               ln -sf "$PRJ_ROOT/etc/timewarrior/timewarrior.cfg" "$TIMEWARRIORDB/timewarrior.cfg"
@@ -95,7 +96,7 @@ in {
               ;
             tock = import ../pkgs/tock pkgs;
             ## AI context
-            apm = customLib.mkUvxBin pkgs "apm" "--from apm-cli apm";
+            apm = customLib.mkApmBin pkgs;
             ## Org-mode views; nvim & emacs come from the user profile so they use the deployed configs
             org-agenda = pkgs.writeShellScriptBin "org-agenda" ''
               exec nvim "+Org agenda a"
