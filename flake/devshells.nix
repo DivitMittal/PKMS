@@ -91,9 +91,15 @@ in {
               alejandra
               ## zk client
               zk
-              ## Time tracking (exploratory; org-mode stays primary)
+              ## Time tracking
               timewarrior
               ;
+            ## Job records
+            jobctl = import ../pkgs/jobctl pkgs;
+            visidata =
+              if pkgs.stdenv.hostPlatform.system == "x86_64-darwin"
+              then customLib.mkUvxBin pkgs "visidata" "visidata" # arrow-cpp is broken there
+              else pkgs.visidata;
             tock = import ../pkgs/tock pkgs;
             ## AI context
             apm = customLib.mkApmBin pkgs;

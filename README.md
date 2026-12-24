@@ -45,16 +45,20 @@ The devshell provides two views:
 - `org-agenda`: opens the agenda in Neovim.
 - `org-graph`: opens the [org-roam-ui](https://github.com/org-roam/org-roam-ui) graph in the browser, starting the Emacs daemon if needed.
 
+## Job search
+
+[Job records](etc/jobs/README.md) live in the private Org vault. Use `jobctl` for records, VisiData for table views and Aven for next actions. Enabling `pkms.jobs.enable` adds `z j` in Aven to open the selected task's linked record. The CLI is also in the devshell.
+
 ## Time tracking
 
-Org-mode is the main planner. For time tracking (intervals, tags, summaries, reports), the counterpart of org's `CLOCK:` entries and clock reports, there is [tock](https://github.com/kriuchkov/tock), a Go CLI with a TUI (`tock calendar`, `tock list`). It writes Timewarrior's data format, so [Timewarrior](https://timewarrior.net/) (`timew`) reads and edits the same intervals.
+For time tracking (intervals, tags, summaries, reports), the counterpart of org's `CLOCK:` entries and clock reports, there is [tock](https://github.com/kriuchkov/tock), a Go CLI with a TUI (`tock calendar`, `tock list`). It writes Timewarrior's data format, so [Timewarrior](https://timewarrior.net/) (`timew`) reads and edits the same intervals.
 
 - **User profile:** the `tty` module installs tock and keeps its data in `~/.local/share/timewarrior/data`.
 - **Devshell:** `tock` and `timew` both use `.timewarrior/` in this repo (gitignored), with the Timewarrior config tracked in `etc/timewarrior/timewarrior.cfg`.
 
 ### Aven and tock
 
-The Aven config adds two commands to its TUI (custom commands are experimental in Aven):
+The Aven config adds two time-tracking commands to its TUI (custom commands are experimental in Aven):
 
 - `z t` or `:tock`: start tracking the selected task, or stop if tock is already tracking it. The activity takes the task's project, its title as the description, and its ref (such as `APP-7KQ9`) plus `aven` as tags. Starting a task ends whatever tock was tracking.
 - `z s` or `:tock-stop`: stop whatever tock is tracking.
