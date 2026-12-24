@@ -3,10 +3,20 @@
 ## user-facing config, plus a palette command that tracks the selected task
 ## in tock.
 {
+  config,
   lib,
   pkgs,
   ...
 }: let
+  job = {
+    name = "job";
+    description = "Open the focused task's linked job record";
+    program = lib.getExe (import ../../pkgs/jobctl pkgs);
+    args = ["--file" config.pkms.jobs.file "focused"];
+    keys = ["z j"];
+    target = "focused";
+    execution = "terminal";
+  };
   aven-tock = pkgs.writeShellApplication {
     name = "aven-tock";
     runtimeInputs = [pkgs.jq (import ../../pkgs/tock pkgs)];
@@ -32,23 +42,25 @@ in {
     update.automatic_checks = false;
 
     ## Custom commands are experimental in Aven; `z` is the prefix it keeps free for them
-    tui.commands = [
-      {
-        name = "tock";
-        description = "Start or stop tracking the selected task in tock";
-        program = lib.getExe aven-tock;
-        keys = ["z t"];
-        target = "focused";
-        execution = "wait";
-      }
-      {
-        name = "tock-stop";
-        description = "Stop whatever tock is tracking";
-        program = lib.getExe tock-stop;
-        keys = ["z s"];
-        target = "none";
-        execution = "wait";
-      }
-    ];
+    tui.commands =
+      [
+        {
+          name = "tock";
+          description = "Start or stop tracking the selected task in tock";
+          program = lib.getExe aven-tock;
+          keys = ["z t"];
+          target = "focused";
+          execution = "wait";
+        }
+        {
+          name = "tock-stop";
+          description = "Stop whatever tock is tracking";
+          program = lib.getExe tock-stop;
+          keys = ["z s"];
+          target = "none";
+          execution = "wait";
+        }
+      ]
+      ++ lib.optional config.pkms.jobs.enable job;
   };
 }

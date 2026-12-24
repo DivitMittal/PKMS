@@ -2,6 +2,11 @@
   imports = [inputs.git-hooks.flakeModule];
 
   perSystem = {pkgs, ...}: {
+    checks.jobctl = pkgs.runCommand "jobctl-tests" {} ''
+      ${pkgs.python3}/bin/python3 ${../etc/jobs}/test_jobctl.py
+      ${import ../pkgs/jobctl pkgs}/bin/jobctl --help > "$out"
+    '';
+
     pre-commit = {
       check.enable = true;
 
