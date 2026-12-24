@@ -64,3 +64,7 @@ The bridge is `etc/aven/aven-tock.sh`, which reads the task JSON that Aven sends
 ### Taskwarrior
 
 Taskwarrior and taskwarrior-tui are switched off (`enableTaskwarrior = false` in `flake/devshells.nix`). Their config (`etc/taskwarrior/taskrc`) and the devshell wiring are kept; setting the flag to `true` brings back `task`, `taskwarrior-tui`, the generated `.taskwarrior/taskrc` and the `on-modify` hook that mirrors `task <id> start/stop` into `timew`.
+
+## License
+
+[MIT](LICENSE) for my own files. The Obsidian plugins and themes in `.obsidian/` keep their own licenses, listed in [THIRD-PARTY.md](.obsidian/THIRD-PARTY.md).
