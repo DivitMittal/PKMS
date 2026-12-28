@@ -107,7 +107,15 @@
         hooks = {
           ## Formatting
           treefmt.enable = false;
-          trim-trailing-whitespace.enable = true;
+          trim-trailing-whitespace = {
+            enable = true;
+            ## Vendored plugin and theme builds are tracked verbatim for reproducibility;
+            ## rewriting them would diverge from upstream releases (and fails `nix flake check` as is)
+            excludes = [
+              "^\\.obsidian/plugins/[^/]+/(main\\.js|styles\\.css|manifest\\.json)$"
+              "^\\.obsidian/themes/[^/]+/(theme\\.css|manifest\\.json)$"
+            ];
+          };
           mixed-line-endings.enable = false;
 
           check-added-large-files = {
