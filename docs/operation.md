@@ -11,7 +11,7 @@ Host-specific choices stay in infra-nixCfg, such as the Obsidian package on macO
 
 ## Org-mode
 
-Org files live in `Vaults/Main/org`, shared by Neovim ([Vim-Cfg](https://github.com/DivitMittal/Vim-Cfg)) and Doom Emacs ([emacs-Cfg](https://github.com/DivitMittal/emacs-Cfg)). Roam notes go in its `roam/` subdirectory.
+Org files live in `Vaults/Main/org`, shared by Neovim ([Vim-Cfg](https://github.com/DivitMittal/Vim-Cfg)) and Doom Emacs ([Emacs-Cfg](https://github.com/DivitMittal/Emacs-Cfg)). Roam notes go in its `roam/` subdirectory.
 
 The devshell provides two views:
 
