@@ -7,11 +7,7 @@
 in {
   imports = [inputs.devshell.flakeModule];
 
-  perSystem = {
-    pkgs,
-    config,
-    ...
-  }: {
+  perSystem = {pkgs, ...}: {
     devshells.default = let
       ## Taskwarrior is switched off; Timewarrior stays. Set this to true to bring
       ## back task, taskwarrior-tui, their env vars, the generated taskrc and the
@@ -60,9 +56,6 @@ in {
         motd = "{202}Welcome to {91}${name} {202}devshell!{reset} \n $(menu)";
         startup =
           {
-            git-hooks.text = ''
-              ${config.pre-commit.installationScript}
-            '';
             apm-init.text = customLib.mkApmInit pkgs (customLib.mkApmBin pkgs);
             timewarrior.text = ''
               mkdir -p "$TIMEWARRIORDB/data"
